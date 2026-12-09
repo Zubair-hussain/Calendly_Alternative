@@ -169,6 +169,19 @@ input,textarea{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8p
 @media (prefers-reduced-motion:reduce){
   .gd,.gd *{animation-duration:1ms!important;animation-iteration-count:1!important;animation-fill-mode:forwards!important;animation-delay:0s!important}
 }
+/* ===== Microsoft Teams contact ===== */
+.teams{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.teams h3{margin:0 0 4px;font-size:15px}
+.teams p{margin:0 0 12px;color:var(--muted);font-size:13px;line-height:1.5}
+.teamsbtn{display:flex;align-items:center;gap:10px;width:100%;padding:10px 14px;border-radius:24px;background:var(--grad);color:#fff;text-decoration:none;font-weight:700;font-size:14px;box-shadow:0 8px 20px rgba(200,17,30,.22);transition:transform .2s,box-shadow .2s}
+.teamsbtn:hover{transform:translateY(-1px);box-shadow:0 12px 26px rgba(200,17,30,.3)}
+.teamsbtn svg{flex:0 0 26px;width:26px;height:26px;background:#fff;border-radius:7px;padding:3px}
+.teamsbtn small{display:block;font-weight:500;font-size:11px;opacity:.85}
+.teamsmail{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:13px;color:var(--muted)}
+.teamsmail a{color:var(--accent);font-weight:600;text-decoration:none;word-break:break-all}
+.teamsmail a:hover{text-decoration:underline}
+.teamsdraft{margin-top:10px;padding:9px 11px;border-radius:10px;background:color-mix(in srgb,var(--accent) 6%,#fff);border:1px dashed color-mix(in srgb,var(--accent) 30%,#fff);font-size:12px;color:var(--muted);line-height:1.5}
+.teamsdraft b{display:block;color:var(--text);font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
 </style>
 </head>
 <body>
@@ -182,6 +195,13 @@ input,textarea{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8p
     <div class="row hide" id="whenRow"><span id="when"></span></div>
     <p class="muted" id="desc"></p>
     <button type="button" class="howbtn" id="howBtn">&#9432; How booking works</button>
+    <div class="teams">
+      <h3>Prefer to chat on Microsoft Teams?</h3>
+      <p>Message me directly on Teams. A short message is already written for you, so just tap send.</p>
+      <a class="teamsbtn" href="https://teams.microsoft.com/l/chat/0/0?users=detroons@gmail.com&message=Hi%20Zubair%2C%20I%20came%20across%20your%20booking%20page%20and%20would%20like%20to%20talk%20about%20a%20project.%20Could%20we%20chat%20here%20on%20Teams%3F%20Thanks%21" target="_blank" rel="noopener noreferrer" aria-label="Chat with Zubair on Microsoft Teams (opens in a new tab)"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="23.5" cy="8.5" r="3.5" fill="#7b83eb"/><rect x="18" y="13" width="11" height="12" rx="4" fill="#7b83eb"/><circle cx="15" cy="7" r="4.5" fill="#5059c9"/><rect x="8" y="12" width="15" height="15" rx="4" fill="#5059c9"/><rect x="2" y="8" width="15" height="15" rx="2.5" fill="#4b53bc"/><path d="M6 12.2h7v1.9h-2.5V20H8.5v-5.9H6z" fill="#fff"/></svg><span>Chat on Microsoft Teams<small>Usually replies within a day</small></span></a>
+      <div class="teamsmail">Teams / email: <a href="mailto:detroons@gmail.com?subject=Project%20enquiry&body=Hi%20Zubair%2C%20I%20came%20across%20your%20booking%20page%20and%20would%20like%20to%20talk%20about%20a%20project.%20Could%20we%20chat%20here%20on%20Teams%3F%20Thanks%21">detroons@gmail.com</a></div>
+      <div class="teamsdraft"><b>Draft message</b>&ldquo;Hi Zubair, I came across your booking page and would like to talk about a project. Could we chat here on Teams? Thanks!&rdquo;</div>
+    </div>
   </aside>
 
   <section class="main" id="pick">
