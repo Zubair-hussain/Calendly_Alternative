@@ -69,6 +69,106 @@ input,textarea{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8p
 .tick.ok:hover{background:color-mix(in srgb,var(--accent) 20%,transparent)}
 .tick.sel,.tick.sel:hover{background:var(--grad);color:#fff}
 .dialstep{color:var(--muted);font-size:14px;margin:12px 0 0}
+/* ===== How-it-works guide ===== */
+.howbtn{margin-top:14px;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border:1px solid color-mix(in srgb,var(--accent) 35%,#fff);border-radius:20px;background:#fff;color:var(--accent);font:600 13px "Inter",sans-serif;cursor:pointer}
+.howbtn:hover{background:color-mix(in srgb,var(--accent) 8%,#fff)}
+.gd{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,23,42,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);animation:gdFade .3s ease}
+.gd-box{position:relative;width:100%;max-width:400px;background:#fff;border-radius:18px;box-shadow:0 30px 80px rgba(15,23,42,.35);overflow:hidden;animation:gdPop .45s cubic-bezier(.16,1,.3,1)}
+.gd-box::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--grad)}
+.gd-top{display:flex;justify-content:space-between;align-items:center;padding:16px 18px 0}
+.gd-tag{font:700 10px "Inter",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,#fff);padding:5px 10px;border-radius:20px}
+.gd-skip{border:0;background:none;color:var(--muted);font:500 13px "Inter",sans-serif;cursor:pointer;padding:6px 10px;border-radius:8px}
+.gd-skip:hover{background:#f3f4f6;color:var(--text)}
+.gd-card{display:none}
+.gd-card.on{display:block;animation:gdIn .35s cubic-bezier(.16,1,.3,1)}
+.gd-stage{position:relative;margin:12px 18px 0;height:190px;border-radius:14px;border:1px solid var(--line);background:radial-gradient(circle at 50% 0%,rgba(200,17,30,.10),transparent 70%),#fafafa;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.gd-text{padding:16px 22px 4px}
+.gd-step{font:600 11px "Inter",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.gd-text h3{margin:6px 0 6px;font-size:19px}
+.gd-text p{margin:0;min-height:62px;color:var(--muted);font-size:14px;line-height:1.55}
+.gd-foot{display:flex;justify-content:space-between;align-items:center;padding:10px 22px 20px}
+.gd-dots{display:flex;gap:6px}
+.gd-dots button{width:7px;height:7px;padding:0;border:0;border-radius:6px;background:#d1d5db;cursor:pointer;transition:width .3s,background .3s}
+.gd-dots button[aria-selected="true"]{width:22px;background:var(--accent)}
+.gd-nav{display:flex;gap:8px;align-items:center}
+.gd-back{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--muted);font-size:18px;cursor:pointer}
+.gd-back:hover{color:var(--text);border-color:#cbd5e1}
+.gd-next{padding:10px 20px;border:0;border-radius:22px;background:var(--grad);color:#fff;font:700 14px "Inter",sans-serif;cursor:pointer;box-shadow:0 8px 20px rgba(200,17,30,.3)}
+@keyframes gdFade{from{opacity:0}}
+@keyframes gdPop{from{opacity:0;transform:translateY(20px) scale(.96)}}
+@keyframes gdIn{from{opacity:0;transform:translateX(30px)}}
+
+/* card 1: pick a day */
+.d-wrap{position:relative;width:218px}
+.d-grid{display:grid;grid-template-columns:repeat(7,26px);gap:6px;text-align:center}
+.d-grid span{width:26px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:11px;font-weight:700;color:#b6bcc6}
+.d-grid .dw{height:16px;font-size:10px;color:var(--muted)}
+.d-grid .ok{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
+.d-grid .tg{animation:dPick 4s infinite}
+.d-ring{position:absolute;left:96px;top:54px;width:26px;height:26px;border-radius:50%;border:2px solid var(--accent);opacity:0;animation:dRing 4s infinite}
+.d-cur{position:absolute;left:0;top:0;width:18px;height:18px;animation:dCur 4s infinite;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+@keyframes dPick{0%,48%{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);transform:scale(1)}52%{transform:scale(1.18)}56%,100%{background:var(--accent);color:#fff;transform:scale(1)}}
+@keyframes dRing{0%,50%{opacity:0;transform:scale(1)}52%{opacity:.8;transform:scale(1)}75%,100%{opacity:0;transform:scale(1.9)}}
+@keyframes dCur{0%,8%{transform:translate(200px,110px)}40%,100%{transform:translate(108px,66px)}48%{transform:translate(108px,66px) scale(1)}52%{transform:translate(108px,66px) scale(.82)}56%{transform:translate(108px,66px) scale(1)}}
+
+/* card 2: the clock */
+.c-wrap{display:flex;align-items:center;gap:20px}
+.c-side{display:flex;flex-direction:column;align-items:center;gap:8px}
+.c-read{position:relative;width:104px;height:28px;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.c-read span{position:absolute;inset:0;text-align:center;opacity:0}
+.c-read .r1{animation:cR1 5s infinite}.c-read .r2{animation:cR2 5s infinite}.c-read .r3{animation:cR3 5s infinite}
+.c-ap{display:flex;gap:4px}
+.c-ap span{font-size:10px;font-weight:700;padding:3px 10px;border-radius:12px;border:1px solid var(--line);color:var(--muted)}
+.c-ap .on{background:var(--grad);border-color:transparent;color:#fff}
+.c-go{font-size:11px;font-weight:700;color:#fff;background:var(--grad);padding:5px 14px;border-radius:14px;opacity:.2;animation:cGo 5s infinite}
+.c-dial{position:relative;width:132px;height:132px;border-radius:50%;background:#fff;border:2px solid color-mix(in srgb,var(--accent) 25%,#fff)}
+.c-hand{position:absolute;left:50%;top:50%;width:3px;height:38px;margin:-38px 0 0 -1.5px;border-radius:3px;background:var(--accent);transform-origin:50% 100%;animation:cHand 5s infinite}
+.c-pin{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--accent)}
+.c-lay{position:absolute;inset:0}
+.c-lay.h{animation:cHours 5s infinite}.c-lay.m{opacity:0;animation:cMins 5s infinite}
+.c-lay b{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#94a3b8}
+.c-lay b.ok{background:#fff;color:var(--accent);box-shadow:0 1px 3px rgba(15,23,42,.2)}
+.c-lay.h b.tg{animation:cTgH 5s infinite}.c-lay.m b.tg{animation:cTgM 5s infinite}
+@keyframes cHand{0%,10%{transform:rotate(0)}32%,55%{transform:rotate(300deg)}75%,100%{transform:rotate(540deg)}}
+@keyframes cTgH{0%,32%{background:#fff;color:var(--accent)}36%,100%{background:var(--accent);color:#fff}}
+@keyframes cTgM{0%,75%{background:#fff;color:var(--accent)}79%,100%{background:var(--accent);color:#fff}}
+@keyframes cHours{0%,48%{opacity:1}55%,100%{opacity:0}}
+@keyframes cMins{0%,48%{opacity:0}55%,100%{opacity:1}}
+@keyframes cR1{0%,33%{opacity:1}36%,100%{opacity:0}}
+@keyframes cR2{0%,33%{opacity:0}36%,76%{opacity:1}79%,100%{opacity:0}}
+@keyframes cR3{0%,76%{opacity:0}79%,100%{opacity:1}}
+@keyframes cGo{0%,82%{opacity:.2;transform:scale(1)}88%{opacity:1;transform:scale(1.1)}94%,100%{opacity:1;transform:scale(1)}}
+
+/* card 3: details */
+.f-wrap{width:230px}
+.f-lb{margin:0 0 4px;font-size:11px;font-weight:600;color:var(--muted)}
+.f-in{position:relative;height:32px;margin-bottom:10px;border:1px solid #d1d5db;border-radius:8px;background:#fff;overflow:hidden}
+.f-in span{position:absolute;left:10px;top:0;bottom:0;display:flex;align-items:center;font-size:13px;white-space:nowrap;clip-path:inset(0 100% 0 0)}
+.f-in .t1{animation:fT1 4s infinite steps(11)}.f-in .t2{animation:fT2 4s infinite steps(16)}
+.f-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:20px;background:var(--grad);color:#fff;font-size:12px;font-weight:700;opacity:.45;animation:fBtn 4s infinite}
+.f-btn i{font-style:normal;display:inline-block;width:0;overflow:hidden;animation:fChk 4s infinite}
+@keyframes fT1{0%,8%{clip-path:inset(0 100% 0 0)}30%,100%{clip-path:inset(0 0 0 0)}}
+@keyframes fT2{0%,34%{clip-path:inset(0 100% 0 0)}60%,100%{clip-path:inset(0 0 0 0)}}
+@keyframes fBtn{0%,60%{opacity:.45;transform:scale(1)}64%{opacity:1}74%{transform:scale(.92)}80%,100%{opacity:1;transform:scale(1)}}
+@keyframes fChk{0%,76%{width:0}80%,100%{width:12px}}
+
+/* card 4: invite */
+.i-wrap{position:relative;width:240px;height:140px}
+.i-env{position:absolute;left:30px;right:30px;bottom:0;height:60px;border-radius:12px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;animation:iEnv 4s infinite}
+.i-card{position:absolute;left:0;right:0;bottom:16px;padding:12px;border-radius:12px;background:#fff;border:1px solid color-mix(in srgb,var(--accent) 30%,#fff);box-shadow:0 14px 34px rgba(15,23,42,.18);animation:iCard 4s infinite}
+.i-head{display:flex;gap:8px;align-items:center}
+.i-ok{width:24px;height:24px;border-radius:50%;background:#dcfce7;color:#16a34a;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+.i-head b{display:block;font-size:12px}.i-head small{font-size:10px;color:var(--muted)}
+.i-row{margin-top:8px;display:flex;gap:8px;align-items:center;padding:6px 9px;border-radius:8px;background:#f1f5f9;font-size:11px;color:#0369a1;opacity:0;animation:iRow 4s infinite}
+.i-row.cal{background:none;color:var(--muted);padding:2px 9px;margin-top:4px;animation-name:iRow2}
+@keyframes iEnv{0%,12%{opacity:1}30%,100%{opacity:.35}}
+@keyframes iCard{0%,12%{opacity:0;transform:translateY(60px) scale(.9)}32%,100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes iRow{0%,42%{opacity:0;transform:translateX(-8px)}52%,100%{opacity:1;transform:none}}
+@keyframes iRow2{0%,62%{opacity:0}72%,100%{opacity:1}}
+
+@media (prefers-reduced-motion:reduce){
+  .gd,.gd *{animation-duration:1ms!important;animation-iteration-count:1!important;animation-fill-mode:forwards!important;animation-delay:0s!important}
+}
 </style>
 </head>
 <body>
@@ -81,6 +181,7 @@ input,textarea{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8p
     <div class="row">Google Meet link sent by email</div>
     <div class="row hide" id="whenRow"><span id="when"></span></div>
     <p class="muted" id="desc"></p>
+    <button type="button" class="howbtn" id="howBtn">&#9432; How booking works</button>
   </aside>
 
   <section class="main" id="pick">
@@ -285,6 +386,46 @@ async function selectDate(d){
   while(d<=last && !CONFIG.workDays.includes(d.getDay())) d.setDate(d.getDate()+1);
   view = new Date(d.getFullYear(), d.getMonth(), 1);
   render();
+})();
+</script>
+<div class="gd hide" id="guide" role="dialog" aria-modal="true" aria-label="How booking works">
+  <div class="gd-box">
+    <div class="gd-top"><span class="gd-tag">How booking works</span><button type="button" class="gd-skip" id="gdSkip">Skip</button></div>
+    <div class="gd-card" data-i="0"><div class="gd-stage" aria-hidden="true"><div class="d-wrap"><div class="d-grid"><span class="dw">S</span><span class="dw">M</span><span class="dw">T</span><span class="dw">W</span><span class="dw">T</span><span class="dw">F</span><span class="dw">S</span><span>3</span><span class="ok">4</span><span class="ok">5</span><span class="ok">6</span><span class="ok">7</span><span class="ok">8</span><span>9</span><span>10</span><span class="ok">11</span><span class="ok">12</span><span class="ok tg">13</span><span class="ok">14</span><span class="ok">15</span><span>16</span><span>17</span><span class="ok">18</span><span class="ok">19</span><span class="ok">20</span><span class="ok">21</span><span class="ok">22</span><span>23</span></div><span class="d-ring"></span><svg class="d-cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l16 9-7 2-3 7z" fill="#fff" stroke="#0f172a" stroke-width="1.6" stroke-linejoin="round"/></svg></div></div><div class="gd-text"><div class="gd-step">Step 1 of 4</div><h3>Pick a day</h3><p>Highlighted days are open for booking. Tap one to see the free times on that day.</p></div></div><div class="gd-card" data-i="1"><div class="gd-stage" aria-hidden="true"><div class="c-wrap"><div class="c-side"><div class="c-read"><span class="r1">--:-- AM</span><span class="r2">10:-- AM</span><span class="r3">10:30 AM</span></div><div class="c-ap"><span class="on">AM</span><span>PM</span></div><span class="c-go">Next</span></div><div class="c-dial"><div class="c-lay h"><b style="left:88.0px;top:22.4px">1</b><b style="left:105.6px;top:40.0px">2</b><b style="left:112.0px;top:64.0px">3</b><b style="left:105.6px;top:88.0px">4</b><b style="left:88.0px;top:105.6px">5</b><b style="left:64.0px;top:112.0px">6</b><b style="left:40.0px;top:105.6px">7</b><b style="left:22.4px;top:88.0px">8</b><b class="ok" style="left:16.0px;top:64.0px">9</b><b class="ok tg" style="left:22.4px;top:40.0px">10</b><b class="ok" style="left:40.0px;top:22.4px">11</b><b style="left:64.0px;top:16.0px">12</b></div><div class="c-lay m"><b class="ok" style="left:64.0px;top:16.0px">00</b><b style="left:88.0px;top:22.4px">05</b><b style="left:105.6px;top:40.0px">10</b><b style="left:112.0px;top:64.0px">15</b><b style="left:105.6px;top:88.0px">20</b><b style="left:88.0px;top:105.6px">25</b><b class="ok tg" style="left:64.0px;top:112.0px">30</b><b style="left:40.0px;top:105.6px">35</b><b style="left:22.4px;top:88.0px">40</b><b style="left:16.0px;top:64.0px">45</b><b style="left:22.4px;top:40.0px">50</b><b style="left:40.0px;top:22.4px">55</b></div><span class="c-hand"></span><span class="c-pin"></span></div></div></div><div class="gd-text"><div class="gd-step">Step 2 of 4</div><h3>Choose a time on the clock</h3><p>Pick AM or PM, tap a highlighted hour, then the minutes. Times are already shown in your own time zone.</p></div></div><div class="gd-card" data-i="2"><div class="gd-stage" aria-hidden="true"><div class="f-wrap"><div class="f-lb">Name</div><div class="f-in"><span class="t1">Alex Morgan</span></div><div class="f-lb">Email</div><div class="f-in"><span class="t2">alex@company.com</span></div><span class="f-btn"><i>&#10003;</i>Schedule event</span></div></div><div class="gd-text"><div class="gd-step">Step 3 of 4</div><h3>Add your details</h3><p>Enter your name and email, plus anything you would like me to know before we talk. Then tap Schedule event.</p></div></div><div class="gd-card" data-i="3"><div class="gd-stage" aria-hidden="true"><div class="i-wrap"><div class="i-env">&#9993;</div><div class="i-card"><div class="i-head"><span class="i-ok">&#10003;</span><div><b>You&rsquo;re scheduled</b><small>Wed, 10:30 AM &middot; 30 min</small></div></div><div class="i-row">&#9654; meet.google.com/abc-defg-hij</div><div class="i-row cal">&#128197; Added to your calendar</div></div></div></div><div class="gd-text"><div class="gd-step">Step 4 of 4</div><h3>Get your Google Meet invite</h3><p>A calendar invitation with the Meet link lands in your inbox right away. Just join at the time you picked.</p></div></div>
+    <div class="gd-foot"><div class="gd-dots" id="gdDots" role="tablist" aria-label="Guide steps"><button type="button" role="tab" aria-label="Go to step 1: Pick a day"></button><button type="button" role="tab" aria-label="Go to step 2: Choose a time on the clock"></button><button type="button" role="tab" aria-label="Go to step 3: Add your details"></button><button type="button" role="tab" aria-label="Go to step 4: Get your Google Meet invite"></button></div>
+      <div class="gd-nav"><button type="button" class="gd-back" id="gdBack" aria-label="Previous step">&lsaquo;</button><button type="button" class="gd-next" id="gdNext">Next</button></div></div>
+  </div>
+</div>
+<script>
+/* How-it-works guide: shown on a visitor's first visit, replayable from the "How booking works" button */
+(function(){
+  const KEY = "zh-booking-guide-seen", g = document.getElementById("guide");
+  const cards = [...g.querySelectorAll(".gd-card")], dots = [...g.querySelectorAll(".gd-dots button")];
+  const next = document.getElementById("gdNext"), back = document.getElementById("gdBack");
+  let i = 0;
+  function show(n){
+    i = Math.max(0, Math.min(cards.length-1, n));
+    cards.forEach((c,k) => c.classList.toggle("on", k===i));
+    dots.forEach((d,k) => d.setAttribute("aria-selected", k===i ? "true" : "false"));
+    back.style.visibility = i ? "visible" : "hidden";
+    next.textContent = i===cards.length-1 ? "Got it, let\u2019s book" : "Next";
+  }
+  function open(){ show(0); g.classList.remove("hide"); next.focus(); }
+  function close(){ g.classList.add("hide"); try{ localStorage.setItem(KEY,"1"); }catch(e){} }
+  next.onclick = () => i===cards.length-1 ? close() : show(i+1);
+  back.onclick = () => show(i-1);
+  document.getElementById("gdSkip").onclick = close;
+  dots.forEach((d,k) => d.onclick = () => show(k));
+  g.addEventListener("mousedown", e => { if(e.target===g) close(); });
+  document.addEventListener("keydown", e => {
+    if(g.classList.contains("hide")) return;
+    if(e.key==="Escape") close();
+    if(e.key==="ArrowRight") show(i+1);
+    if(e.key==="ArrowLeft") show(i-1);
+  });
+  document.getElementById("howBtn").onclick = open;
+  let seen = false; try{ seen = localStorage.getItem(KEY)==="1"; }catch(e){}
+  if(!seen) open();
 })();
 </script>
 </body>
