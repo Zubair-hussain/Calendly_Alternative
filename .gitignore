@@ -5,3 +5,5 @@ client_secret*.json
 .env.*
 !.env.example
 *_api.json
+.vercel
+.env*
